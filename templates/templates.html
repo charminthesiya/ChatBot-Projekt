@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Dashboard{% endblock %}</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- INLINE CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color:#e8f6fb;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: linear-gradient(180deg,#4fc3f7,#0288d1);
+            color: white;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: background 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color:rgba(255, 255, 255, 0.2);
+        }
+
+        /* ACTIVE MENU */
+        .sidebar a.active {
+            background-color: white;
+            color:#0288d1;
+            font-weight: 500;
+        }
+
+        .sidebar a.active i {
+            color:#0288d1;
+        }
+
+        /* Main content */
+        .content {
+            flex: 1;
+            background-color: white;
+            padding: 40px;
+            border-top-left-radius: 30px;
+        }
+
+        /* Dashboard */
+        .page-title {
+            color:#0277bd;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color:#666;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(180deg,#f1fbff,#ffffff);
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 25pxrgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            background-color:#e3f6fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .icon i {
+            font-size: 26px;
+            color:#0288d1;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">Admin Panel</div>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="{% if request.path == '/dashboard' or request.path == '/' %}active{% endif %}">
+            <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+
+        <a href="{{ url_for('questions') }}"
+           class="{% if request.path == '/questions' %}active{% endif %}">
+            <i class="fa-solid fa-circle-question"></i> Q / A
+        </a>
+
+        <a href="{{ url_for('users') }}"
+           class="{% if request.path == '/users' %}active{% endif %}">
+            <i class="fa-solid fa-users"></i> Users
+        </a>
+
+        <a href="{{ url_for('logs') }}"
+           class="{% if request.path == '/logs' %}active{% endif %}">
+            <i class="fa-solid fa-file-lines"></i> Logs
+        </a>
+
+        <a href="{{ url_for('activity') }}"
+           class="{% if request.path == '/activity' %}active{% endif %}">
+            <i class="fa-solid fa-chart-line"></i> Activity
+        </a>
+    </aside>
+
+    <!-- Page content -->
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+</body>
+</html>

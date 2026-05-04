@@ -1,0 +1,79 @@
+
+
+{% extends "templates.html" %}
+
+{% block content %}
+
+<h3>Questions & Answers</h3>
+<p>List and edit questions and answers here.</p>
+
+<style>
+.qa-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+}
+
+.qa-table th,
+.qa-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    vertical-align: top;
+}
+
+.qa-table th {
+    background: #f4f6f8;
+    text-align: left;
+}
+
+.qa-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.number-col {
+    width: 60px;
+    text-align: center;
+    font-weight: bold;
+}
+</style>
+
+{% if txt_data and txt_data|length > 0 %}
+<table class="qa-table">
+    <thead>
+        <tr>
+            <th class="number-col">No.</th>
+            <th>Questions</th>
+            <th>Answers</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in txt_data %}
+        <tr>
+            <td class="number-col">
+                {{ loop.index }}
+            </td>
+            <td>
+                <ul class="qa-list">
+                    {% for q in item.questions %}
+                    <li>{{ q }}</li>
+                    {% endfor %}
+                </ul>
+            </td>
+            <td>
+                <ul class="qa-list">
+                    {% for a in item.answers %}
+                    <li>{{ a }}</li>
+                    {% endfor %}
+                </ul>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p><b>No data found.</b></p>
+{% endif %}
+
+{% endblock %}

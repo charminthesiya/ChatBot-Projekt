@@ -1,0 +1,48 @@
+{% extends "templates.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+
+    <h1 class="page-title">Central Management</h1>
+    <p class="subtitle">Manage your application from one place</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h3>Questions</h3>
+            <p>Manage questions and answers</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <h3>Logs</h3>
+            <p>View application logs</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <h3>Users</h3>
+            <p>Manage user accounts</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3>Activity</h3>
+            <p>Track user activities</p>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
